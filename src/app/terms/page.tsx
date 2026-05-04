@@ -16,7 +16,7 @@ export default function TermsPage() {
       <header className="article-hero">
         <p className="eyebrow">Policy</p>
         <h1>Terms of Use</h1>
-        <p>Last updated May 3, 2026.</p>
+        <p>Last updated May 4, 2026.</p>
       </header>
       <article className="article-body">
         <p>
@@ -32,9 +32,9 @@ export default function TermsPage() {
         </p>
         <h2>Paid offers and checkout</h2>
         <p>
-          The core calculator is currently free to use. If paid digital products, templates, subscriptions, or Pro
-          features become available, the relevant product page or checkout will show the price, currency, billing
-          interval, included features, and any applicable taxes before you pay.
+          The core calculator is free to use. Paid digital products, templates, or Pro features are described on their
+          product pages and checkout pages with the price, currency, billing type, included features, and any applicable
+          taxes before you pay.
         </p>
         <p>
           Payments may be processed by payment providers such as Stripe or Creem. StickerFit Studio does not ask you to

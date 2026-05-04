@@ -47,9 +47,11 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.com
 NEXT_PUBLIC_CONTACT_EMAIL=support@your-domain.com
 NEXT_PUBLIC_ADSENSE_CLIENT=ca-pub-yourpublisherid
 NEXT_PUBLIC_ADSENSE_SLOT=your-slot-id
+NEXT_PUBLIC_CREEM_STARTER_PACK_URL=https://creem.io/your-hosted-checkout-link
 ```
 
 The site works without AdSense variables. Ad slots are hidden until both `NEXT_PUBLIC_ADSENSE_CLIENT` and `NEXT_PUBLIC_ADSENSE_SLOT` are provided.
+The paid product button falls back to email support until `NEXT_PUBLIC_CREEM_STARTER_PACK_URL` points to the hosted Creem checkout link.
 
 ## Deploy
 

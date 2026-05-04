@@ -8,8 +8,9 @@ This checklist records the website requirements to review before applying for St
 
 - Production domain: `https://sticker-fit.com`
 - Public support email: `support@sticker-fit.com`
-- Current product: free browser-based sticker sheet calculator
-- Paid checkout: not live yet
+- Current free product: browser-based sticker sheet calculator
+- Current paid product: `Sticker Shop Starter Pack`, a 9 USD one-time digital download
+- Paid checkout: should use a Creem product payment link before re-review
 - Database/account system: not used yet
 
 ## Public Website Requirements
@@ -25,7 +26,8 @@ This checklist records the website requirements to review before applying for St
 ## Current Public Pages
 
 - `/` - Free sticker sheet calculator and product description.
-- `/pricing/` - Current free pricing and future paid-product disclosure.
+- `/pricing/` - Free calculator pricing and visible paid digital product pricing.
+- `/products/sticker-shop-starter-pack/` - Paid product page with price, contents, delivery, and refund summary.
 - `/refund-policy/` - Refund, cancellation, and digital delivery policy.
 - `/terms/` - Terms of Use.
 - `/privacy/` - Privacy Policy.
@@ -33,17 +35,16 @@ This checklist records the website requirements to review before applying for St
 
 ## Before Applying With A Paid Product
 
-1. Choose the first paid offer.
-   - Recommended simple offer: one-time digital download, such as a sticker pricing workbook or production checklist.
-   - More complex offer: subscription for saved presets, batch exports, and Pro templates.
+1. Use the first paid offer.
+   - Recommended offer: `Sticker Shop Starter Pack`, a 9 USD one-time digital download.
+   - More complex offers such as subscriptions should wait until checkout, cancellation, account, and delivery flows are ready.
 
 2. Publish a real product page before review.
-   - Product name.
-   - What the buyer receives.
-   - Price and currency.
-   - One-time or recurring billing.
-   - Delivery method.
-   - Refund and cancellation summary.
+   - Product name: `Sticker Shop Starter Pack`.
+   - Price: 9 USD.
+   - Billing: one-time digital purchase.
+   - Delivery: Creem checkout, receipt email, download link, or support email.
+   - Refund summary: support within 14 days for access problems, duplicate charges, billing errors, or materially different product descriptions.
 
 3. Configure checkout.
    - Use hosted Stripe Checkout, Stripe Payment Links, Creem checkout, or another hosted payment flow first.

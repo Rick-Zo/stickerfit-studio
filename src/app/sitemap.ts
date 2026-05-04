@@ -11,6 +11,7 @@ const routes = [
   "/about/",
   "/contact/",
   "/pricing/",
+  "/products/sticker-shop-starter-pack/",
   "/refund-policy/",
   "/privacy/",
   "/terms/",

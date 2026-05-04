@@ -46,6 +46,16 @@ test("public pages use launch-ready business copy", async ({ page }) => {
   await page.goto("/pricing/");
   await expect(page.getByRole("heading", { level: 1, name: "StickerFit Studio pricing" })).toBeVisible();
   await expect(page.getByText("Price: 0 USD")).toBeVisible();
+  await expect(page.getByText("Price: 9 USD")).toBeVisible();
+  await expect(page.getByRole("link", { name: "View product details" })).toHaveAttribute(
+    "href",
+    "/products/sticker-shop-starter-pack/",
+  );
+
+  await page.goto("/products/sticker-shop-starter-pack/");
+  await expect(page.getByRole("heading", { level: 1, name: "Sticker Shop Starter Pack" })).toBeVisible();
+  await expect(page.getByText("9 USD")).toBeVisible();
+  await expect(page.getByText("No subscription")).toBeVisible();
 
   await page.goto("/refund-policy/");
   await expect(page.getByRole("heading", { level: 1, name: "Refund Policy" })).toBeVisible();
@@ -83,5 +93,6 @@ test("guide library exposes content pages for crawlers and visitors", async ({ p
   const sitemapText = await sitemap.text();
   await expect(sitemapText).toContain("/guides/how-many-stickers-fit-on-a-sheet/");
   await expect(sitemapText).toContain("/pricing/");
+  await expect(sitemapText).toContain("/products/sticker-shop-starter-pack/");
   await expect(sitemapText).toContain("/refund-policy/");
 });

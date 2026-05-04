@@ -15,12 +15,12 @@ export default function RefundPolicyPage() {
       <header className="article-hero">
         <p className="eyebrow">Policy</p>
         <h1>Refund Policy</h1>
-        <p>Last updated May 3, 2026.</p>
+        <p>Last updated May 4, 2026.</p>
       </header>
       <article className="article-body">
         <p>
-          StickerFit Studio is currently a free browser-based calculator. This policy applies if we offer paid digital
-          downloads, templates, subscriptions, or Pro features in the future.
+          StickerFit Studio offers a free browser-based calculator and may sell paid digital downloads such as worksheet
+          templates, production checklists, and setup references.
         </p>
         <h2>Digital delivery</h2>
         <p>
@@ -41,9 +41,9 @@ export default function RefundPolicyPage() {
         </p>
         <h2>Subscriptions</h2>
         <p>
-          If a recurring subscription is offered, the checkout page will show the billing interval and price before you
-          pay. You can cancel future renewals through the billing portal, customer portal, receipt link, or by contacting
-          support. Any remaining access period is shown in the checkout, receipt, or portal for that product.
+          The current paid product is a one-time digital purchase. If a recurring subscription is offered later, the
+          checkout page will show the billing interval and price before you pay. You will be able to cancel future
+          renewals through the billing portal, customer portal, receipt link, or by contacting support.
         </p>
         <h2>Response time</h2>
         <p>
