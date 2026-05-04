@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image-share.png",
         width: 1200,
         height: 630,
         alt: "StickerFit Studio sticker sheet calculator preview",
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `Sticker Sheet Calculator for Cricut | ${siteName}`,
     description: siteDescription,
-    images: ["/og-image.png"],
+    images: ["/og-image-share.png"],
   },
 };
 
@@ -81,7 +81,7 @@ const siteSchema = {
       name: siteName,
       url: siteUrl,
       logo: absoluteUrl("/icon-512.png"),
-      image: absoluteUrl("/og-image.png"),
+      image: absoluteUrl("/og-image-share.png"),
       contactPoint: {
         "@type": "ContactPoint",
         email: contactEmail,

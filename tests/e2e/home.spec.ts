@@ -59,8 +59,12 @@ test("brand assets use production favicon and sharing images", async ({ page }) 
   await expect(page.locator('link[rel="icon"][href="/favicon.svg"]')).toHaveCount(1);
   await expect(page.locator('link[rel="apple-touch-icon"][href="/apple-touch-icon.png"]')).toHaveCount(1);
   await expect(page.locator('link[rel="manifest"][href="/manifest.webmanifest"]')).toHaveCount(1);
-  await expect(page.locator('meta[property="og:image"][content="https://sticker-fit.com/og-image.png"]')).toHaveCount(1);
-  await expect(page.locator('meta[name="twitter:image"][content="https://sticker-fit.com/og-image.png"]')).toHaveCount(1);
+  await expect(page.locator('meta[property="og:image"][content="https://sticker-fit.com/og-image-share.png"]')).toHaveCount(
+    1,
+  );
+  await expect(page.locator('meta[name="twitter:image"][content="https://sticker-fit.com/og-image-share.png"]')).toHaveCount(
+    1,
+  );
 });
 
 test("guide library exposes content pages for crawlers and visitors", async ({ page }) => {

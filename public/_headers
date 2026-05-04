@@ -37,6 +37,9 @@
 /og-image.png
   Cache-Control: public, max-age=86400
 
+/og-image-share.png
+  Cache-Control: public, max-age=86400
+
 /manifest.webmanifest
   Cache-Control: public, max-age=3600
 

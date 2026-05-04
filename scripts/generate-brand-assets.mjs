@@ -66,9 +66,11 @@ await fs.writeFile(path.join(appDir, "favicon.ico"), faviconIco);
 await fs.writeFile(path.join(publicDir, "favicon.ico"), faviconIco);
 
 const ogSvg = await fs.readFile(ogSvgPath);
-await sharp(ogSvg, { density: 192 })
+const ogPng = await sharp(ogSvg, { density: 192 })
   .resize(1200, 630, { fit: "cover" })
   .png({ compressionLevel: 9 })
-  .toFile(path.join(publicDir, "og-image.png"));
+  .toBuffer();
+await fs.writeFile(path.join(publicDir, "og-image.png"), ogPng);
+await fs.writeFile(path.join(publicDir, "og-image-share.png"), ogPng);
 
 console.log("Generated favicon, app icons, Apple touch icon, and PNG Open Graph image.");
