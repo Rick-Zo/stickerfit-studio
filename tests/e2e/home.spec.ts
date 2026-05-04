@@ -59,6 +59,9 @@ test("public pages use launch-ready business copy", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 2, name: "File list and purpose" })).toBeVisible();
   await expect(page.getByText("Read Me.pdf")).toBeVisible();
   await expect(page.getByText("Sticker Pricing & Production Workbook.xlsx")).toBeVisible();
+  await expect(page.getByText("CSV backup")).toHaveCount(0);
+  await expect(page.getByText("sticker-pricing-worksheet.csv")).toHaveCount(0);
+  await expect(page.getByText("listing-notes-template.csv")).toHaveCount(0);
   await expect(page.getByRole("heading", { level: 2, name: "Why the workbook is XLSX" })).toBeVisible();
 
   await page.goto("/refund-policy/");

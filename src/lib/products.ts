@@ -14,7 +14,7 @@ export const starterPack = {
     "Formula-based XLSX workbook for pricing, margin checks, listing notes, and batch production logs.",
     "PDF workflow guide for using the workbook with the free StickerFit Studio calculator.",
     "PDF batch production checklist for repeat print-and-cut runs.",
-    "CSV backup templates for sellers who prefer Google Sheets, Airtable, Notion, or lightweight imports.",
+    "PDF setup reference, read-me, license, and support notes for straightforward use after purchase.",
   ],
   files: [
     {
@@ -28,18 +28,6 @@ export const starterPack = {
       type: "XLSX workbook",
       purpose:
         "Main working file. Calculates estimated cost, profit, margin, and break-even price from material, labor, packaging, and platform-fee inputs.",
-    },
-    {
-      name: "sticker-pricing-worksheet.csv",
-      type: "CSV backup",
-      purpose:
-        "Plain-text version of the pricing table for users who want to import rows into Google Sheets, Airtable, Notion, or their own spreadsheet system.",
-    },
-    {
-      name: "listing-notes-template.csv",
-      type: "CSV backup",
-      purpose:
-        "Tracks product names, sticker sizes, sheet settings, exported SVG/CSV filenames, target price, and production notes for each listing.",
     },
     {
       name: "Starter Pack Workflow.pdf",

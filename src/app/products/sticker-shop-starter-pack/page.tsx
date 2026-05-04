@@ -81,7 +81,7 @@ export default function StarterPackPage() {
         <p>
           CSV files are useful for imports, but they cannot preserve formulas, formatting, multiple sheets, or a summary
           view. The XLSX workbook is the main product because it keeps the pricing formulas and sheet structure in one
-          file. CSV backups are included for users who prefer lightweight tools.
+          file.
         </p>
         <h2>How to use it</h2>
         <ol>
