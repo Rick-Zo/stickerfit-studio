@@ -46,7 +46,7 @@ test("public pages use launch-ready business copy", async ({ page }) => {
   await page.goto("/pricing/");
   await expect(page.getByRole("heading", { level: 1, name: "StickerFit Studio pricing" })).toBeVisible();
   await expect(page.getByText("Price: 0 USD")).toBeVisible();
-  await expect(page.getByText("Price: 9 USD")).toBeVisible();
+  await expect(page.getByText("Price: 9.9 USD")).toBeVisible();
   await expect(page.getByRole("link", { name: "View product details" })).toHaveAttribute(
     "href",
     "/products/sticker-shop-starter-pack/",
@@ -54,8 +54,12 @@ test("public pages use launch-ready business copy", async ({ page }) => {
 
   await page.goto("/products/sticker-shop-starter-pack/");
   await expect(page.getByRole("heading", { level: 1, name: "Sticker Shop Starter Pack" })).toBeVisible();
-  await expect(page.getByText("9 USD")).toBeVisible();
+  await expect(page.getByText("9.9 USD")).toBeVisible();
   await expect(page.getByText("No subscription")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "File list and purpose" })).toBeVisible();
+  await expect(page.getByText("Read Me.pdf")).toBeVisible();
+  await expect(page.getByText("Sticker Pricing & Production Workbook.xlsx")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Why the workbook is XLSX" })).toBeVisible();
 
   await page.goto("/refund-policy/");
   await expect(page.getByRole("heading", { level: 1, name: "Refund Policy" })).toBeVisible();

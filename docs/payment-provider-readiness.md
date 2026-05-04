@@ -9,7 +9,7 @@ This checklist records the website requirements to review before applying for St
 - Production domain: `https://sticker-fit.com`
 - Public support email: `support@sticker-fit.com`
 - Current free product: browser-based sticker sheet calculator
-- Current paid product: `Sticker Shop Starter Pack`, a 9 USD one-time digital download
+- Current paid product: `Sticker Shop Starter Pack`, a 9.9 USD one-time digital download
 - Paid checkout: should use a Creem product payment link before re-review
 - Database/account system: not used yet
 
@@ -36,12 +36,12 @@ This checklist records the website requirements to review before applying for St
 ## Before Applying With A Paid Product
 
 1. Use the first paid offer.
-   - Recommended offer: `Sticker Shop Starter Pack`, a 9 USD one-time digital download.
+   - Recommended offer: `Sticker Shop Starter Pack`, a 9.9 USD one-time digital download.
    - More complex offers such as subscriptions should wait until checkout, cancellation, account, and delivery flows are ready.
 
 2. Publish a real product page before review.
    - Product name: `Sticker Shop Starter Pack`.
-   - Price: 9 USD.
+   - Price: 9.9 USD.
    - Billing: one-time digital purchase.
    - Delivery: Creem checkout, receipt email, download link, or support email.
    - Refund summary: support within 14 days for access problems, duplicate charges, billing errors, or materially different product descriptions.

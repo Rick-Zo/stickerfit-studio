@@ -22,6 +22,7 @@
 
 # production
 /build
+/product-deliverables
 
 # misc
 .DS_Store

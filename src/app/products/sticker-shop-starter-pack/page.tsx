@@ -57,11 +57,40 @@ export default function StarterPackPage() {
             <li key={item}>{item}</li>
           ))}
         </ul>
+        <h2>File list and purpose</h2>
+        <div className="data-table product-file-table" role="table" aria-label="Starter Pack file list">
+          <div role="row">
+            <strong role="columnheader">File</strong>
+            <strong role="columnheader">Format</strong>
+            <strong role="columnheader">How it helps</strong>
+          </div>
+          {starterPack.files.map((file) => (
+            <div role="row" key={file.name}>
+              <span role="cell">{file.name}</span>
+              <span role="cell">{file.type}</span>
+              <span role="cell">{file.purpose}</span>
+            </div>
+          ))}
+        </div>
         <h2>Who it is for</h2>
         <p>
           This pack is for small sticker shops that already use the free <Link href="/">StickerFit Studio calculator</Link>{" "}
           and want a cleaner repeat workflow for pricing, batch notes, and production checks.
         </p>
+        <h2>Why the workbook is XLSX</h2>
+        <p>
+          CSV files are useful for imports, but they cannot preserve formulas, formatting, multiple sheets, or a summary
+          view. The XLSX workbook is the main product because it keeps the pricing formulas and sheet structure in one
+          file. CSV backups are included for users who prefer lightweight tools.
+        </p>
+        <h2>How to use it</h2>
+        <ol>
+          <li>Open the XLSX workbook in Google Sheets, Excel, Numbers, or another spreadsheet app.</li>
+          <li>Use the free calculator to plan a sticker sheet and export the SVG layout and CSV cut list.</li>
+          <li>Copy sheet count, sticker sizes, material costs, labor time, and marketplace fee assumptions into the worksheet.</li>
+          <li>Use the production checklist before each print and cut batch so repeat orders follow the same setup steps.</li>
+          <li>Save the listing notes template beside each product so pricing, exports, and batch decisions stay traceable.</li>
+        </ol>
         <h2>Delivery</h2>
         <p>
           The pack is delivered digitally through the checkout flow, receipt email, download link, or support email after

@@ -776,6 +776,19 @@ h1 {
   border-bottom: 0;
 }
 
+.product-file-table {
+  margin: 18px 0;
+}
+
+.product-file-table > div {
+  grid-template-columns: minmax(150px, 1.1fr) minmax(110px, 0.55fr) minmax(220px, 1.6fr);
+}
+
+.product-file-table span,
+.product-file-table strong {
+  overflow-wrap: anywhere;
+}
+
 .side-note {
   color: var(--muted);
   line-height: 1.6;
