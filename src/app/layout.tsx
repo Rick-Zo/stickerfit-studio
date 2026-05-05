@@ -38,6 +38,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  verification: {
+    other: {
+      "msvalidate.01": "810C66BE0294A2E93C25283BD1F3124D",
+    },
+  },
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
