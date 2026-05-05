@@ -17,13 +17,18 @@ export default function ThankYouPage() {
       <header className="article-hero">
         <p className="eyebrow">Purchase complete</p>
         <h1>Thank you for supporting StickerFit Studio.</h1>
-        <p>Your Creem receipt or checkout confirmation will include access details for the digital product.</p>
+        <p>Your Creem receipt email includes the secure download link for the digital product.</p>
       </header>
       <article className="article-body">
+        <h2>Access your files</h2>
+        <p>
+          Creem delivers the ZIP file through the receipt email and customer portal after payment. Open the download link
+          in the receipt email to access the file, and keep that email in case you need to download it again later.
+        </p>
         <h2>Need help?</h2>
         <p>
-          If you cannot access your purchase, email <a href={`mailto:${contactEmail}`}>{contactEmail}</a> with the order
-          email, receipt ID, and product name.
+          If the receipt email does not arrive or the portal does not show the download, email{" "}
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a> with the order email, receipt ID, and product name.
         </p>
         <h2>Keep planning</h2>
         <p>

@@ -47,6 +47,10 @@ test("public pages use launch-ready business copy", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "StickerFit Studio pricing" })).toBeVisible();
   await expect(page.getByText("Price: 0 USD")).toBeVisible();
   await expect(page.getByText("Price: 9.9 USD")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Buy now with Creem" })).toHaveAttribute(
+    "href",
+    "https://creem.io/product/prod_4WT3FeNU0QTSD1HoqC0LJO",
+  );
   await expect(page.getByRole("link", { name: "View product details" })).toHaveAttribute(
     "href",
     "/products/sticker-shop-starter-pack/",
@@ -63,10 +67,20 @@ test("public pages use launch-ready business copy", async ({ page }) => {
   await expect(page.getByText("sticker-pricing-worksheet.csv")).toHaveCount(0);
   await expect(page.getByText("listing-notes-template.csv")).toHaveCount(0);
   await expect(page.getByRole("heading", { level: 2, name: "Why the workbook is XLSX" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Payment and delivery" })).toBeVisible();
+  await expect(page.getByText("Creem sends a receipt email with a secure download link")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Buy now with Creem" })).toHaveAttribute(
+    "href",
+    "https://creem.io/product/prod_4WT3FeNU0QTSD1HoqC0LJO",
+  );
 
   await page.goto("/refund-policy/");
   await expect(page.getByRole("heading", { level: 1, name: "Refund Policy" })).toBeVisible();
   await expect(page.getByText("within 14 days of purchase")).toBeVisible();
+
+  await page.goto("/thank-you/");
+  await expect(page.getByRole("heading", { level: 2, name: "Access your files" })).toBeVisible();
+  await expect(page.getByText("Creem delivers the ZIP file through the receipt email and customer portal")).toBeVisible();
 });
 
 test("brand assets use production favicon and sharing images", async ({ page }) => {

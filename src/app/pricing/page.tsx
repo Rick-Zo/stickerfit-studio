@@ -12,6 +12,9 @@ export const metadata: Metadata = {
 };
 
 export default function PricingPage() {
+  const starterPackCtaHref = starterPack.checkoutUrl || starterPack.path;
+  const starterPackCtaLabel = starterPack.checkoutUrl ? "Buy now with Creem" : "View product details";
+
   return (
     <main className="article-page narrow">
       <header className="article-hero">
@@ -35,6 +38,13 @@ export default function PricingPage() {
           pair with the free calculator.
         </p>
         <p>
+          Payment is processed by Creem. After purchase, Creem sends the download link in the receipt email and keeps
+          access available through the customer portal.
+        </p>
+        <p className="pricing-actions">
+          <Link className="action-button" href={starterPackCtaHref}>
+            {starterPackCtaLabel}
+          </Link>
           <Link href={starterPack.path}>View product details</Link>
         </p>
         <h2>Billing questions</h2>

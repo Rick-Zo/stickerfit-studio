@@ -16,7 +16,7 @@ function CheckoutLink() {
   if (starterPack.checkoutUrl) {
     return (
       <a className="action-button" href={starterPack.checkoutUrl}>
-        Buy with Creem
+        Buy now with Creem
       </a>
     );
   }
@@ -91,10 +91,15 @@ export default function StarterPackPage() {
           <li>Use the production checklist before each print and cut batch so repeat orders follow the same setup steps.</li>
           <li>Save the listing notes template beside each product so pricing, exports, and batch decisions stay traceable.</li>
         </ol>
-        <h2>Delivery</h2>
+        <h2>Payment and delivery</h2>
         <p>
-          The pack is delivered digitally through the checkout flow, receipt email, download link, or support email after
-          purchase. Please contact <a href={`mailto:${contactEmail}`}>{contactEmail}</a> if you cannot access the files.
+          Payment is processed by Creem. After a successful purchase, Creem sends a receipt email with a secure download
+          link that opens the customer portal. You can use that portal to download the ZIP file again later.
+        </p>
+        <p>
+          StickerFit Studio does not host the paid ZIP as a public file. Please contact{" "}
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a> if the receipt email does not arrive or the portal does
+          not show the download.
         </p>
         <h2>Refunds</h2>
         <p>
