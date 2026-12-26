@@ -6,6 +6,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { absoluteUrl, contactEmail, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
+import { AnalyticsConsent } from "@/components/AnalyticsConsent";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,19 +20,22 @@ const geistMono = Geist_Mono({
 
 const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
 const siteDescription =
-  "Free sticker sheet calculator for Cricut, Silhouette, and Etsy sellers. Plan mixed-size layouts, reduce waste, export SVG/CSV files, and estimate profit.";
+  "Free sticker sheet calculator and sticker count calculator for Cricut, Silhouette, and Etsy sellers. Plan layouts, reduce waste, export SVG/CSV files, and estimate profit.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `Sticker Sheet Calculator for Cricut | ${siteName}`,
+    default: `Free Sticker Sheet Calculator for Cricut & Silhouette | ${siteName}`,
     template: `%s | ${siteName}`,
   },
   description: siteDescription,
   keywords: [
     "sticker sheet calculator",
+    "sticker count calculator",
+    "sticker count calculation",
     "Cricut sticker sheet planner",
     "Etsy sticker profit calculator",
+    "how many stickers fit on a sheet",
     "print then cut layout",
     "Silhouette sticker template",
   ],
@@ -55,7 +59,7 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
-    title: `Sticker Sheet Calculator for Cricut | ${siteName}`,
+    title: `Free Sticker Sheet Calculator for Cricut & Silhouette | ${siteName}`,
     description: siteDescription,
     url: siteUrl,
     siteName,
@@ -71,7 +75,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `Sticker Sheet Calculator for Cricut | ${siteName}`,
+    title: `Free Sticker Sheet Calculator for Cricut & Silhouette | ${siteName}`,
     description: siteDescription,
     images: ["/og-image-share.png"],
   },
@@ -135,9 +139,10 @@ export default function RootLayout({
           </Link>
           <nav aria-label="Primary navigation">
             <Link href="/">Calculator</Link>
+            <Link href="/calculators">Count Pages</Link>
+            <Link href="/sticker-pricing-calculator/">Price an order</Link>
             <Link href="/guides">Guides</Link>
-            <Link href="/pricing">Pricing</Link>
-            <Link href="/about">About</Link>
+            <Link href="/products/sticker-shop-starter-pack/">Workbook · $9.90</Link>
           </nav>
         </header>
         {children}
@@ -148,6 +153,7 @@ export default function RootLayout({
           </div>
           <nav aria-label="Footer navigation">
             <Link href="/about">About</Link>
+            <Link href="/calculators">Count Pages</Link>
             <Link href="/contact">Contact</Link>
             <Link href="/pricing">Pricing</Link>
             <Link href="/refund-policy">Refund Policy</Link>
@@ -155,6 +161,7 @@ export default function RootLayout({
             <Link href="/terms">Terms</Link>
           </nav>
         </footer>
+        <AnalyticsConsent />
       </body>
     </html>
   );

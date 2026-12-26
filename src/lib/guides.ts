@@ -12,6 +12,15 @@ export type GuideMeta = {
 
 export const guides: GuideMeta[] = [
   {
+    slug: "sticker-batch-pricing-example",
+    title: "Sticker Batch Pricing Example: 30 Stickers, Costs & Profit",
+    description: "Follow an illustrative 30-sticker order and compare spacing, labor, bundle pricing, single-sticker pricing and postage with transparent inputs.",
+    category: "Worked example",
+    summary: "See how the same 30 stickers change cost and profit when spacing, sale units or postage change.",
+    datePublished: "2026-10-29",
+    dateModified: "2026-10-29",
+  },
+  {
     slug: "sticker-sheet-profit-calculator",
     title: "Sticker Sheet Profit Calculator Guide",
     description:
@@ -19,7 +28,7 @@ export const guides: GuideMeta[] = [
     category: "Pricing guide",
     summary: "Build a per-sheet pricing model before deciding whether a sticker listing is worth printing.",
     datePublished: "2026-04-30",
-    dateModified: "2026-05-02",
+    dateModified: "2026-10-29",
   },
   {
     slug: "cricut-print-then-cut-size-chart",
@@ -29,7 +38,7 @@ export const guides: GuideMeta[] = [
     category: "Size guide",
     summary: "Use working-area presets instead of full paper size when planning Cricut sticker sheets.",
     datePublished: "2026-04-30",
-    dateModified: "2026-05-02",
+    dateModified: "2026-10-29",
   },
   {
     slug: "how-many-stickers-fit-on-a-sheet",
@@ -69,7 +78,7 @@ export const guides: GuideMeta[] = [
     category: "Marketplace guide",
     summary: "Price sticker listings from production reality instead of guessing from competitor prices.",
     datePublished: "2026-05-02",
-    dateModified: "2026-05-02",
+    dateModified: "2026-10-29",
   },
   {
     slug: "sticker-shop-production-workflow",

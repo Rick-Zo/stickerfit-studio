@@ -12,6 +12,8 @@
     "cf:whoami": "scripts/cloudflare-whoami.sh",
     "seo:local": "scripts/seo-audit-local.sh",
     "seo:live": "scripts/seo-audit-live.sh",
+    "metrics:setup": "scripts/load-env-run.sh node scripts/setup-metrics.mjs",
+    "metrics:report": "scripts/load-env-run.sh node scripts/metrics-report.mjs",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

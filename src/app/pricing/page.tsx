@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { contactEmail } from "@/lib/site";
 import { starterPack } from "@/lib/products";
+import { CheckoutLink } from "@/components/ProductOffer";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -12,8 +13,6 @@ export const metadata: Metadata = {
 };
 
 export default function PricingPage() {
-  const starterPackCtaHref = starterPack.checkoutUrl || starterPack.path;
-  const starterPackCtaLabel = starterPack.checkoutUrl ? "Buy now with Creem" : "View product details";
 
   return (
     <main className="article-page narrow">
@@ -42,9 +41,7 @@ export default function PricingPage() {
           access available through the customer portal.
         </p>
         <p className="pricing-actions">
-          <Link className="action-button" href={starterPackCtaHref}>
-            {starterPackCtaLabel}
-          </Link>
+          <CheckoutLink placement="pricing_page" />
           <Link href={starterPack.path}>View product details</Link>
         </p>
         <h2>Billing questions</h2>

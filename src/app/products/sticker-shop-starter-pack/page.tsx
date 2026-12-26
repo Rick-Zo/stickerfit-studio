@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import { CheckoutLink } from "@/components/ProductOffer";
 import { JsonLd } from "@/components/JsonLd";
 import { contactEmail } from "@/lib/site";
 import { productSchema, starterPack } from "@/lib/products";
@@ -12,25 +14,6 @@ export const metadata: Metadata = {
   },
 };
 
-function CheckoutLink() {
-  if (starterPack.checkoutUrl) {
-    return (
-      <a className="action-button" href={starterPack.checkoutUrl}>
-        Buy now with Creem
-      </a>
-    );
-  }
-
-  return (
-    <a
-      className="action-button"
-      href={`mailto:${contactEmail}?subject=${encodeURIComponent(`${starterPack.name} purchase access`)}`}
-    >
-      Email support for purchase access
-    </a>
-  );
-}
-
 export default function StarterPackPage() {
   return (
     <main className="article-page narrow">
@@ -39,11 +22,22 @@ export default function StarterPackPage() {
         <p className="eyebrow">Digital product</p>
         <h1>{starterPack.name}</h1>
         <p>
-          A one-time digital download for sticker sellers who want reusable pricing, production, and listing workflow
-          templates.
+          Keep your pricing assumptions, listing notes and batch records in one reusable workbook. Includes the formula-based XLSX workbook and five PDF guides.
         </p>
+        <p className="product-price"><strong>${Number(starterPack.price).toFixed(2)} USD</strong> · One-time digital purchase</p>
+        <div className="pricing-actions hero-actions"><CheckoutLink placement="product_hero" /><a href="#workbook-preview">See inside the workbook</a></div>
+        <p className="purchase-note">Secure Creem checkout. No subscription. ZIP access through your receipt email.</p>
       </header>
       <article className="article-body">
+        <section id="workbook-preview" className="workbook-preview">
+          <h2>See what you will use</h2>
+          <p>Excerpts from the included workbook, using its illustrative sample data. Enter your own shop costs after purchase.</p>
+          <p>Open a preview to view it at full size.</p>
+          <a href="/workbook-pricing-preview.png" target="_blank" rel="noopener noreferrer" aria-label="Open pricing worksheet preview at full size"><Image src="/workbook-pricing-preview.png" alt="Actual Pricing Model worksheet showing editable cost inputs and calculated price, profit and margin" width={2129} height={865} sizes="(max-width: 760px) 100vw, 820px" priority /></a>
+          <a href="/workbook-batch-preview.png" target="_blank" rel="noopener noreferrer" aria-label="Open batch log preview at full size"><Image src="/workbook-batch-preview.png" alt="Actual Batch Log worksheet for recording repeat sticker production" width={2178} height={262} sizes="(max-width: 760px) 100vw, 820px" /></a>
+          <p>Five worksheets: Start Here, Pricing Model, Listing Notes, Batch Log and Setup Reference.</p>
+          <p><Link href="/guides/sticker-batch-pricing-example/">Try the free worked example</Link> before choosing the pack.</p>
+        </section>
         <h2>Price</h2>
         <p>
           <strong>
@@ -96,6 +90,7 @@ export default function StarterPackPage() {
           Payment is processed by Creem. After a successful purchase, Creem sends a receipt email with a secure download
           link that opens the customer portal. You can use that portal to download the ZIP file again later.
         </p>
+        <p>Your Creem checkout or receipt may show Zenesix as the seller. Check that the product is Sticker Shop Starter Pack. The final checkout total shows the applicable tax treatment for your location.</p>
         <p>
           StickerFit Studio does not host the paid ZIP as a public file. Please contact{" "}
           <a href={`mailto:${contactEmail}`}>{contactEmail}</a> if the receipt email does not arrive or the portal does
@@ -108,7 +103,7 @@ export default function StarterPackPage() {
           from this description.
         </p>
         <p>
-          <CheckoutLink />
+          <CheckoutLink placement="product_footer" />
         </p>
       </article>
     </main>

@@ -129,7 +129,7 @@ describe("calculateProfit", () => {
       laborRatePerHour: 20,
       packagingCost: 0.4,
       platformFeePercent: 10,
-      sellingPricePerSheet: 6,
+      salePrice: 6,
     };
 
     const profit = calculateProfit(pack, costs);
@@ -138,6 +138,39 @@ describe("calculateProfit", () => {
     expect(profit.cost).toBe(3.5);
     expect(profit.grossProfit).toBe(2.5);
     expect(profit.breakEvenPrice).toBeGreaterThan(3);
+  });
+
+  const orderCosts: CostSettings = { saleBasis: "order", salePrice: 20, materialCostPerSheet: 1, inkCostPerSheet: 0.5,
+    laborMinutesPerSheet: 3, laborRatePerHour: 20, packagingCost: 0.5, platformFeePercent: 10, fixedFee: 0.45 };
+  const order = [{ id: "sample", name: "Sample", width: 2, height: 2, quantity: 30, color: "#2bb3a3" }];
+  const settings = { preset: cricutLetter, bleed: 0.06, gap: 0.08, margin: 0.05, allowRotation: true };
+
+  it("keeps bundle revenue fixed when wider gaps require an extra production sheet", () => {
+    const normal = packStickers(order, settings);
+    const wide = packStickers(order, { ...settings, gap: 0.2 });
+    expect(normal.sheets).toHaveLength(3);
+    expect(wide.sheets).toHaveLength(4);
+    expect(calculateProfit(normal, orderCosts)).toMatchObject({ revenue: 20, cost: 10.45, grossProfit: 9.55 });
+    expect(calculateProfit(wide, orderCosts)).toMatchObject({ revenue: 20, cost: 12.95, grossProfit: 7.05 });
+  });
+
+  it("charges percentage fees on buyer-paid shipping and solves the item break-even price", () => {
+    const pack = packStickers(order, settings);
+    const costs = { ...orderCosts, shippingCost: 3, shippingCharged: 3 };
+    const result = calculateProfit(pack, costs);
+    expect(result).toMatchObject({ revenue: 23, cost: 13.75, grossProfit: 9.25 });
+    expect(calculateProfit(pack, { ...costs, salePrice: result.breakEvenPrice }).grossProfit).toBeCloseTo(0, 2);
+  });
+
+  it("prices individual stickers while retaining one packaging charge for the order", () => {
+    const result = calculateProfit(packStickers(order, settings), { ...orderCosts, saleBasis: "sticker", salePrice: 0.75 });
+    expect(result).toMatchObject({ revenue: 22.5, packagingCost: 0.5, saleUnits: 30, grossProfit: 11.8 });
+  });
+
+  it("does not assign full order revenue to an incomplete layout", () => {
+    const pack = packStickers([...order, { ...order[0], id: "oversized", width: 12, height: 12, quantity: 1 }], settings);
+    expect(calculateProfit(pack, orderCosts)).toMatchObject({ revenue: 0, saleUnits: 0 });
+    expect(calculateProfit(packStickers([], settings), orderCosts)).toMatchObject({ revenue: 0, cost: 0, grossProfit: 0 });
   });
 });
 

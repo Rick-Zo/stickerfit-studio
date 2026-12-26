@@ -39,12 +39,12 @@ export default function CricutSizeGuidePage() {
             <div role="row">
               <span role="cell">Cricut Letter</span>
               <span role="cell">8.5 x 11 in</span>
-              <span role="cell">7.44 x 9.94 in</span>
+              <span role="cell">6.75 x 9.25 in planning rectangle</span>
             </div>
             <div role="row">
               <span role="cell">Cricut A4</span>
               <span role="cell">8.27 x 11.69 in</span>
-              <span role="cell">7.2 x 10.62 in</span>
+              <span role="cell">6.5 x 9.75 in planning rectangle</span>
             </div>
             <div role="row">
               <span role="cell">Conservative Silhouette Letter</span>
@@ -52,6 +52,10 @@ export default function CricutSizeGuidePage() {
               <span role="cell">7.8 x 10.2 in</span>
             </div>
           </div>
+          <h2>Maximum dimensions are not a full rectangle</h2>
+          <p>Cricut lists maximum horizontal and vertical dimensions of 7.44 × 9.94 in for Letter and 7.2 × 10.62 in for A4 on Explore, Maker and Joy Xtra. Sensor marks reserve parts of the corners, so those maxima cannot be treated as a fully usable rectangle. Joy 2 has different limits and is not represented by these presets.</p>
+          <p>StickerFit uses smaller, conservative rectangles as planning assumptions. They are not official machine limits or a machine-tested guarantee. Check the final artwork and copies in Design Space before printing.</p>
+          <p><a href="https://help.cricut.com/hc/en-us/articles/360009429814-How-large-can-I-Print-Then-Cut" target="_blank" rel="noopener noreferrer">Cricut: How large can I Print Then Cut?</a> Reference checked October 29, 2026.</p>
 
           <h2>Bleed and gap rules</h2>
           <p>

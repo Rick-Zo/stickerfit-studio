@@ -62,6 +62,7 @@ export function productSchema() {
     "@type": "Product",
     name: starterPack.name,
     description: starterPack.description,
+    image: absoluteUrl("/workbook-pricing-preview.png"),
     brand: {
       "@type": "Brand",
       name: "StickerFit Studio",

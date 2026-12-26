@@ -23,6 +23,12 @@
 # production
 /build
 /product-deliverables
+/outputs/
+/source/
+/.wrangler/
+/docs/growth-release-2026-10-29.md
+*.xlsx
+*.zip
 
 # misc
 .DS_Store

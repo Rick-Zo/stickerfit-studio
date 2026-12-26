@@ -1,7 +1,10 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { PlannerEntry } from "@/components/PlannerEntry";
+import { ProductOffer } from "@/components/ProductOffer";
 import { AdSlot } from "@/components/AdSlot";
-import { StickerPlanner } from "@/components/StickerPlanner";
 import { guides, guidePath } from "@/lib/guides";
+import { countCalculatorPath, stickerCountPages, stickerCountTitle } from "@/lib/sticker-count-pages";
 
 const featuredGuides = guides.filter((guide) =>
   [
@@ -10,6 +13,7 @@ const featuredGuides = guides.filter((guide) =>
     "sticker-bleed-and-gap-guide",
   ].includes(guide.slug),
 );
+const featuredCountPages = stickerCountPages.slice(0, 4);
 
 export default function Home() {
   return (
@@ -17,23 +21,28 @@ export default function Home() {
       <section className="product-intro">
         <div>
           <p className="eyebrow">Sticker sheet planner</p>
-          <h1>Sticker sheet calculator for Cricut, Silhouette, and Etsy sellers.</h1>
+          <h1>Sticker sheet calculator.</h1>
           <p>
-            Plan mixed-size sticker layouts, estimate paper waste, export production files, and check sheet profit before
-            you print.
+            Plan a mixed-size sheet, see what an order costs, and check your price before printing. Free for Cricut, Silhouette, and small sticker shops.
           </p>
+          <div className="pricing-actions hero-actions"><a className="action-button" href="#planner">Plan my sheet</a><Link href="/sticker-pricing-calculator/">Price a sticker order</Link></div>
         </div>
         <AdSlot size="sidebar" />
       </section>
 
-      <StickerPlanner />
+      <Suspense fallback={<section className="content-band" aria-busy="true"><p>Loading the interactive planner… <Link href="/calculators/">Browse sticker count answers</Link> while it loads.</p></section>}><PlannerEntry /></Suspense>
+
+      <section className="content-band two-column">
+        <div><p className="eyebrow">From one calculation to your next batch</p><h2>Keep the plan, price and production notes together.</h2><p>Use the free calculator for a quick check, then see a worked pricing example or preview the reusable workbook.</p><p><Link href="/guides/sticker-batch-pricing-example/">See the sample sticker order</Link> · <Link href="/etsy-sticker-profit-calculator/">Check an Etsy order</Link></p></div>
+        <ProductOffer placement="home" />
+      </section>
 
       <section className="content-band two-column">
         <div>
           <p className="eyebrow">Made for sticker sellers</p>
-          <h2>Turn a listing idea into a print-ready sheet plan.</h2>
+          <h2>Plan the sheet before you print.</h2>
           <p>
-            Most calculators stop at simple rows and columns. StickerFit handles mixed SKUs, freebies, bleed, gaps, and
+            Keep mixed SKUs, freebies, bleed, gaps, and
             platform fees in the same workspace, so a maker can turn a listing idea into a production sheet and price
             check without opening a spreadsheet.
           </p>
@@ -80,6 +89,18 @@ export default function Home() {
               <Link href={guidePath(guide.slug)}>{guide.title}</Link>
             </h2>
             <p>{guide.summary}</p>
+          </article>
+        ))}
+      </section>
+
+      <section className="content-band editorial-grid guide-grid" aria-label="Popular sticker count calculators">
+        {featuredCountPages.map((page) => (
+          <article key={page.slug}>
+            <p className="eyebrow">{page.paperLabel}</p>
+            <h2>
+              <Link href={countCalculatorPath(page.slug)}>{stickerCountTitle(page)}</Link>
+            </h2>
+            <p>Quick answer pages for common sticker count calculations with bleed, gap, and cuttable area included.</p>
           </article>
         ))}
       </section>

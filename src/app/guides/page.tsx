@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { guides, guidePath } from "@/lib/guides";
+import { countCalculatorPath, stickerCountPages, stickerCountTitle } from "@/lib/sticker-count-pages";
 
 export const metadata: Metadata = {
   title: "Sticker Seller Guides",
@@ -31,6 +32,18 @@ export default function GuidesPage() {
               <Link href={guidePath(guide.slug)}>{guide.title}</Link>
             </h2>
             <p>{guide.summary}</p>
+          </article>
+        ))}
+      </section>
+
+      <section className="content-band editorial-grid guide-grid" aria-label="Sticker count calculator library">
+        {stickerCountPages.slice(0, 6).map((page) => (
+          <article key={page.slug}>
+            <p className="eyebrow">Sticker count</p>
+            <h2>
+              <Link href={countCalculatorPath(page.slug)}>{stickerCountTitle(page)}</Link>
+            </h2>
+            <p>Use a practical count that includes bleed, gap, margin, and cutter working area.</p>
           </article>
         ))}
       </section>

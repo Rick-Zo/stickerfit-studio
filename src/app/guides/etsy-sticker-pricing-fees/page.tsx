@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ProductOffer } from "@/components/ProductOffer";
 import { AdSlot } from "@/components/AdSlot";
 import { JsonLd } from "@/components/JsonLd";
 import { articleSchema, getGuide } from "@/lib/guides";
@@ -29,6 +30,8 @@ export default function EtsyStickerPricingFeesPage() {
 
       <div className="article-layout">
         <article className="article-body">
+          <p><Link className="action-button" href="/etsy-sticker-profit-calculator/">Calculate an Etsy sticker order</Link></p>
+          <p>The calculator uses your editable fee assumptions. Listing fees, transaction fees and payment processing have different bases, and rates vary by country. <a href="https://help.etsy.com/hc/en-us/articles/360035902374-Etsy-Fee-Basics?segment=selling">Check Etsy’s official fees</a> and reconcile with your shop statement.</p>
           <h2>Price from the batch, not the guess</h2>
           <p>
             Before you publish, decide how many sellable items come from one printed sheet. Then estimate the total cost
@@ -61,6 +64,7 @@ export default function EtsyStickerPricingFeesPage() {
             Build the sheet first in <Link href="/">StickerFit Studio</Link>, then use the profit panel to test price,
             fee, and packaging assumptions.
           </p>
+          <ProductOffer placement="etsy_guide" />
         </article>
 
         <aside className="article-aside">

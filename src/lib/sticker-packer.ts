@@ -35,7 +35,11 @@ export type CostSettings = {
   laborRatePerHour: number;
   packagingCost: number;
   platformFeePercent: number;
-  sellingPricePerSheet: number;
+  salePrice: number;
+  saleBasis?: "order" | "sheet" | "sticker";
+  shippingCharged?: number;
+  shippingCost?: number;
+  fixedFee?: number;
 };
 
 export type PlacedSticker = {
@@ -81,6 +85,12 @@ export type ProfitResult = {
   marginPercent: number;
   breakEvenPrice: number;
   profitPerSticker: number;
+  saleUnits: number;
+  materialsCost: number;
+  laborCost: number;
+  packagingCost: number;
+  shippingCost: number;
+  platformFee: number;
 };
 
 type PendingSticker = {
@@ -106,20 +116,20 @@ export const SHEET_PRESETS: SheetPreset[] = [
   {
     id: "cricut-letter",
     label: "Cricut Letter",
-    note: "8.5 x 11 in sheet, 7.44 x 9.94 in working area",
+    note: "Letter: 6.75 x 9.25 in conservative planning rectangle. For Explore, Maker and Joy Xtra.",
     pageWidth: 8.5,
     pageHeight: 11,
-    cutWidth: 7.44,
-    cutHeight: 9.94,
+    cutWidth: 6.75,
+    cutHeight: 9.25,
   },
   {
     id: "cricut-a4",
     label: "Cricut A4",
-    note: "A4 sheet, 7.2 x 10.62 in working area",
+    note: "A4: 6.5 x 9.75 in conservative planning rectangle. For Explore, Maker and Joy Xtra.",
     pageWidth: 8.27,
     pageHeight: 11.69,
-    cutWidth: 7.2,
-    cutHeight: 10.62,
+    cutWidth: 6.5,
+    cutHeight: 9.75,
   },
   {
     id: "silhouette-letter",
@@ -175,7 +185,11 @@ export const DEFAULT_COSTS: CostSettings = {
   laborRatePerHour: 18,
   packagingCost: 0.45,
   platformFeePercent: 10,
-  sellingPricePerSheet: 5.95,
+  salePrice: 12,
+  saleBasis: "order",
+  shippingCharged: 0,
+  shippingCost: 0,
+  fixedFee: 0,
 };
 
 export function mmToInches(value: number) {
@@ -265,17 +279,24 @@ export function packStickers(items: StickerItem[], settings: PackSettings): Pack
 export function calculateProfit(pack: PackResult, costs: CostSettings): ProfitResult {
   const sheetCount = pack.totalPlaced > 0 ? pack.sheets.length : 0;
   const feeRate = Math.min(0.95, sanitizeNumber(costs.platformFeePercent) / 100);
-  const revenue = sheetCount * sanitizeNumber(costs.sellingPricePerSheet);
+  const saleUnits = costs.saleBasis === "order"
+    ? Number(pack.totalPlaced > 0 && pack.totalPlaced === pack.totalRequested)
+    : costs.saleBasis === "sticker" ? pack.totalPlaced : sheetCount;
+  const shippingCharged = saleUnits > 0 ? sanitizeNumber(costs.shippingCharged ?? 0) : 0;
+  const revenue = saleUnits * sanitizeNumber(costs.salePrice) + shippingCharged;
   const laborCost = sheetCount * (sanitizeNumber(costs.laborMinutesPerSheet) / 60) * sanitizeNumber(costs.laborRatePerHour);
-  const variableCost =
-    sheetCount * (sanitizeNumber(costs.materialCostPerSheet) + sanitizeNumber(costs.inkCostPerSheet)) +
-    laborCost +
-    (sheetCount > 0 ? sanitizeNumber(costs.packagingCost) : 0);
-  const platformFee = revenue * feeRate;
+  const materialsCost = sheetCount * (sanitizeNumber(costs.materialCostPerSheet) + sanitizeNumber(costs.inkCostPerSheet));
+  const packagingCost = sheetCount > 0 ? sanitizeNumber(costs.packagingCost) : 0;
+  const shippingCost = sheetCount > 0 ? sanitizeNumber(costs.shippingCost ?? 0) : 0;
+  const fixedFee = sheetCount > 0 ? sanitizeNumber(costs.fixedFee ?? 0) : 0;
+  const variableCost = materialsCost + laborCost + packagingCost + shippingCost;
+  const platformFee = revenue * feeRate + fixedFee;
   const cost = variableCost + platformFee;
   const grossProfit = revenue - cost;
   const marginPercent = revenue > 0 ? grossProfit / revenue : 0;
-  const breakEvenPrice = sheetCount > 0 ? variableCost / (sheetCount * (1 - feeRate)) : 0;
+  const breakEvenPrice = saleUnits > 0
+    ? Math.max(0, (variableCost + fixedFee - shippingCharged * (1 - feeRate)) / (saleUnits * (1 - feeRate)))
+    : 0;
   const profitPerSticker = pack.totalPlaced > 0 ? grossProfit / pack.totalPlaced : 0;
 
   return {
@@ -285,6 +306,12 @@ export function calculateProfit(pack: PackResult, costs: CostSettings): ProfitRe
     marginPercent: round(marginPercent),
     breakEvenPrice: round(breakEvenPrice),
     profitPerSticker: round(profitPerSticker),
+    saleUnits,
+    materialsCost: round(materialsCost),
+    laborCost: round(laborCost),
+    packagingCost: round(packagingCost),
+    shippingCost: round(shippingCost),
+    platformFee: round(platformFee),
   };
 }
 

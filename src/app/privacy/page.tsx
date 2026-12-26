@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       <header className="article-hero">
         <p className="eyebrow">Policy</p>
         <h1>Privacy Policy</h1>
-        <p>Last updated May 3, 2026.</p>
+        <p>Last updated October 29, 2026.</p>
       </header>
       <article className="article-body">
         <p>
@@ -30,20 +30,22 @@ export default function PrivacyPage() {
         </p>
         <h2>Payments</h2>
         <p>
-          If paid digital products or subscriptions become available, checkout may be handled by payment providers such
-          as Stripe or Creem. Those providers may collect payment details, billing information, tax information, fraud
+          Creem processes payments and delivers the Starter Pack through its receipt email and customer portal. It may collect payment details, billing information, tax information, fraud
           signals, and receipt data under their own policies. StickerFit Studio does not store full card numbers.
         </p>
         <h2>Analytics and ads</h2>
         <p>
-          We may use analytics and advertising partners to understand site usage, keep the tool free, measure ads, and
-          prevent abuse. These partners may use cookies or similar technologies according to their own policies.
+          Optional first-party usage analytics run only after you choose “Allow usage analytics.” We record page paths without query strings, a broad source category, a random tab-session identifier, and actions such as a completed calculation, export, workbook preview or checkout click. We do not record artwork, calculator inputs, cost figures, email addresses or full referrer URLs in these events. Records expire after 30 days.
+        </p>
+        <p>
+          You can turn usage analytics off using the privacy control at the bottom of the site. We honor Do Not Track and Global Privacy Control for these optional events. Declining does not affect the calculator, exports or purchase access. Checkout clicks are not treated as paid orders.
+        </p>
+        <p>
+          Cloudflare hosts the site and provides basic, cookie-free traffic analytics. It processes network requests under its own policies. Creem has its own checkout privacy policy. If advertising is enabled later, its requirements and choices will be described before use.
         </p>
         <h2>Cookies and local data</h2>
         <p>
-          The site may use browser storage, cookies, or similar technologies for analytics, advertising, security, and
-          checkout features. Calculator layouts and exports are generated locally in your browser unless a future paid
-          feature clearly explains otherwise.
+          We store your analytics choice in local browser storage. If you allow analytics, tab-session storage holds the random identifier, source category and event deduplication flags. Clearing browser storage resets these choices. Calculator layouts and exports are generated locally; input values are not uploaded by usage analytics.
         </p>
         <h2>Contact</h2>
         <p>

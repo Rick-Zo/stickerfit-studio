@@ -47,7 +47,7 @@ test("public pages use launch-ready business copy", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "StickerFit Studio pricing" })).toBeVisible();
   await expect(page.getByText("Price: 0 USD")).toBeVisible();
   await expect(page.getByText("Price: 9.9 USD")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Buy now with Creem" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Buy now with Creem" }).first()).toHaveAttribute(
     "href",
     "https://creem.io/product/prod_4WT3FeNU0QTSD1HoqC0LJO",
   );
@@ -59,7 +59,7 @@ test("public pages use launch-ready business copy", async ({ page }) => {
   await page.goto("/products/sticker-shop-starter-pack/");
   await expect(page.getByRole("heading", { level: 1, name: "Sticker Shop Starter Pack" })).toBeVisible();
   await expect(page.getByText("9.9 USD")).toBeVisible();
-  await expect(page.getByText("No subscription")).toBeVisible();
+  await expect(page.getByText("No subscription").first()).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "File list and purpose" })).toBeVisible();
   await expect(page.getByText("Read Me.pdf")).toBeVisible();
   await expect(page.getByText("Sticker Pricing & Production Workbook.xlsx")).toBeVisible();
@@ -69,7 +69,7 @@ test("public pages use launch-ready business copy", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 2, name: "Why the workbook is XLSX" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "Payment and delivery" })).toBeVisible();
   await expect(page.getByText("Creem sends a receipt email with a secure download link")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Buy now with Creem" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Buy now with Creem" }).first()).toHaveAttribute(
     "href",
     "https://creem.io/product/prod_4WT3FeNU0QTSD1HoqC0LJO",
   );
@@ -116,4 +116,30 @@ test("guide library exposes content pages for crawlers and visitors", async ({ p
   await expect(sitemapText).toContain("/pricing/");
   await expect(sitemapText).toContain("/products/sticker-shop-starter-pack/");
   await expect(sitemapText).toContain("/refund-policy/");
+});
+
+test("sticker count calculator pages are linked and indexed", async ({ page }) => {
+  await page.goto("/calculators/");
+
+  await expect(page.getByRole("heading", { level: 1, name: /find how many stickers fit/i })).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "How Many 2x2 Stickers Fit on 8.5 x 11 in Letter Sheet?" }),
+  ).toBeVisible();
+
+  await page.goto("/calculators/how-many-2x2-stickers-fit-on-a-8-5x11-sheet/");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "How Many 2x2 Stickers Fit on 8.5 x 11 in Letter Sheet?" }),
+  ).toBeVisible();
+  await expect(page.getByText("stickers per sheet")).toBeVisible();
+  const openPlanner = page.getByRole("link", { name: "Open full calculator" });
+  await expect(openPlanner).toHaveAttribute("href", /width=2&height=2/);
+  await openPlanner.click();
+  await expect(page.locator(".item-card")).toHaveCount(1);
+  await expect(page.locator(".item-card input[type=number]").first()).toHaveValue("2");
+
+  const sitemap = await page.request.get("/sitemap.xml");
+  await expect(sitemap).toBeOK();
+  const sitemapText = await sitemap.text();
+  await expect(sitemapText).toContain("/calculators/");
+  await expect(sitemapText).toContain("/calculators/how-many-2x2-stickers-fit-on-a-8-5x11-sheet/");
 });

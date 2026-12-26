@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AdSlot } from "@/components/AdSlot";
 import { JsonLd } from "@/components/JsonLd";
 import { articleSchema, getGuide } from "@/lib/guides";
+import { ProductOffer } from "@/components/ProductOffer";
 
 const guide = getGuide("sticker-sheet-profit-calculator");
 
@@ -35,6 +36,7 @@ export default function ProfitGuidePage() {
             packaging, and marketplace fees. Then divide profit by the number of sellable stickers only after the layout
             is known.
           </p>
+          <p>Separate the production unit from the sale unit: saving one production sheet reduces cost without changing an agreed bundle price. Choose order, sheet or sticker pricing in the <Link href="/sticker-pricing-calculator/">interactive sticker pricing calculator</Link>. Labor, packaging, postage and fee assumptions are all editable.</p>
 
           <div className="formula-box">
             Profit = sale price - material - ink - labor - packaging - platform fees
@@ -46,6 +48,8 @@ export default function ProfitGuidePage() {
             swing from healthy margin to break-even if the layout spills onto a second sheet. Use the planner on the home
             page before creating a listing photo or bulk printing.
           </p>
+          <p><Link href="/guides/sticker-batch-pricing-example/">Follow a worked 30-sticker order</Link> to see the cost and revenue changes separately.</p>
+          <ProductOffer placement="profit_guide" />
 
           <h2>Suggested workflow</h2>
           <ol>

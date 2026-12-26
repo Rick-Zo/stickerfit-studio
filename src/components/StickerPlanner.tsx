@@ -10,7 +10,11 @@ import {
   RotateCcw,
   Trash2,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import type { PlannerRecipe } from "@/lib/planner-query";
+import { trackEvent } from "@/lib/analytics";
+import { ProductOffer } from "./ProductOffer";
+import { SheetPreview } from "./SheetPreview";
 import {
   buildCsv,
   buildSvg,
@@ -20,7 +24,6 @@ import {
   packStickers,
   SHEET_PRESETS,
   type CostSettings,
-  type PackResult,
   type StickerItem,
 } from "@/lib/sticker-packer";
 
@@ -28,16 +31,17 @@ const colorSwatches = ["#2bb3a3", "#e56b5d", "#f2b84b", "#5f8dd3", "#90be6d", "#
 
 type DownloadKind = "svg" | "csv";
 
-export function StickerPlanner() {
-  const [presetId, setPresetId] = useState(SHEET_PRESETS[0].id);
-  const [items, setItems] = useState<StickerItem[]>(DEFAULT_ITEMS);
-  const [bleed, setBleed] = useState(0.06);
-  const [gap, setGap] = useState(0.08);
-  const [margin, setMargin] = useState(0.05);
-  const [allowRotation, setAllowRotation] = useState(true);
-  const [costs, setCosts] = useState<CostSettings>(DEFAULT_COSTS);
+export function StickerPlanner({ initialRecipe, pricingFirst = false }: { initialRecipe?: PlannerRecipe; pricingFirst?: boolean }) {
+  const [presetId, setPresetId] = useState(initialRecipe?.presetId ?? SHEET_PRESETS[0].id);
+  const [items, setItems] = useState<StickerItem[]>(initialRecipe?.items ?? DEFAULT_ITEMS);
+  const [bleed, setBleed] = useState(initialRecipe?.bleed ?? 0.06);
+  const [gap, setGap] = useState(initialRecipe?.gap ?? 0.08);
+  const [margin, setMargin] = useState(initialRecipe?.margin ?? 0.05);
+  const [allowRotation, setAllowRotation] = useState(initialRecipe?.allowRotation ?? true);
+  const [costs, setCosts] = useState<CostSettings>(initialRecipe?.costs ?? DEFAULT_COSTS);
   const [activeSheet, setActiveSheet] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [edited, setEdited] = useState(false);
 
   const preset = SHEET_PRESETS.find((sheet) => sheet.id === presetId) ?? SHEET_PRESETS[0];
   const pack = useMemo(
@@ -53,6 +57,9 @@ export function StickerPlanner() {
   );
   const profit = useMemo(() => calculateProfit(pack, costs), [costs, pack]);
   const currentSheet = pack.sheets[Math.min(activeSheet, Math.max(0, pack.sheets.length - 1))];
+  useEffect(() => {
+    if (edited && pack.totalPlaced > 0 && pack.totalPlaced === pack.totalRequested) trackEvent("calculator_used", pricingFirst ? "pricing_tool" : "planner");
+  }, [edited, pack.totalPlaced, pack.totalRequested, pricingFirst]);
 
   function updateItem(id: string, patch: Partial<StickerItem>) {
     setItems((current) => current.map((item) => (item.id === id ? { ...item, ...patch } : item)));
@@ -79,6 +86,8 @@ export function StickerPlanner() {
   }
 
   function download(kind: DownloadKind) {
+    if (pack.totalPlaced === 0) return;
+    trackEvent(kind === "svg" ? "export_svg" : "export_csv", pricingFirst ? "pricing_tool" : "planner");
     const data = kind === "svg" ? buildSvg(pack, preset) : buildCsv(pack);
     const type = kind === "svg" ? "image/svg+xml" : "text/csv";
     const url = URL.createObjectURL(new Blob([data], { type }));
@@ -105,7 +114,7 @@ export function StickerPlanner() {
   }
 
   return (
-    <section className="tool-shell" aria-label="Sticker sheet planner">
+    <section id="planner" className={`tool-shell${pricingFirst ? " tool-shell--pricing" : ""}`} aria-label="Sticker sheet planner" onChangeCapture={() => setEdited(true)}>
       <div className="workspace-panel controls-panel">
         <div className="panel-heading">
           <div>
@@ -133,6 +142,7 @@ export function StickerPlanner() {
           ))}
         </fieldset>
         <p className="preset-note">{preset.note}</p>
+        <p className="preset-note">Verify actual cut bounds in your cutting software before production. These Cricut presets do not support Joy 2.</p>
 
         <div className="settings-grid">
           <NumberInput label="Bleed" value={bleed} min={0} max={0.25} step={0.01} onChange={setBleed} suffix="in" />
@@ -222,11 +232,11 @@ export function StickerPlanner() {
         <SheetPreview pack={pack} preset={preset} sheet={currentSheet} />
 
         <div className="export-row">
-          <button className="action-button" type="button" onClick={() => download("svg")}>
+          <button className="action-button" type="button" disabled={!pack.totalPlaced} onClick={() => download("svg")}>
             <Download size={18} />
             Export SVG
           </button>
-          <button className="action-button" type="button" onClick={() => download("csv")}>
+          <button className="action-button" type="button" disabled={!pack.totalPlaced} onClick={() => download("csv")}>
             <FileSpreadsheet size={18} />
             Cut list CSV
           </button>
@@ -235,9 +245,10 @@ export function StickerPlanner() {
             {copied ? "Copied" : "Copy brief"}
           </button>
         </div>
+        <p className="preset-note">SVG exports contain layout boxes and labels, without your artwork or machine registration marks.</p>
       </div>
 
-      <div className="workspace-panel insights-panel">
+      <div id="profit-check" className="workspace-panel insights-panel">
         <div className="panel-heading">
           <div>
             <p className="eyebrow">Yield and pricing</p>
@@ -254,13 +265,20 @@ export function StickerPlanner() {
         </div>
 
         <div className="settings-grid pricing">
+          <label className="number-field sale-basis">
+            <span>Sell as</span>
+            <select value={costs.saleBasis ?? "sheet"} onChange={(event) => setCosts((current) => ({ ...current, saleBasis: event.target.value as CostSettings["saleBasis"] }))}>
+              <option value="order">One order / bundle</option>
+              <option value="sheet">Per sheet sold</option>
+              <option value="sticker">Per sticker sold</option>
+            </select>
+          </label>
           <NumberInput
-            label="Sell price"
-            value={costs.sellingPricePerSheet}
+            label={costs.saleBasis === "order" ? "Order / bundle price" : costs.saleBasis === "sticker" ? "Price per sticker" : "Price per sheet"}
+            value={costs.salePrice}
             min={0}
-            max={99}
-            step={0.1}
-            onChange={(value) => setCosts((current) => ({ ...current, sellingPricePerSheet: value }))}
+            step={0.01}
+            onChange={(value) => setCosts((current) => ({ ...current, salePrice: value }))}
             suffix="$"
           />
           <NumberInput
@@ -290,12 +308,20 @@ export function StickerPlanner() {
             onChange={(value) => setCosts((current) => ({ ...current, platformFeePercent: value }))}
             suffix="%"
           />
+          <NumberInput label="Labor min / sheet" value={costs.laborMinutesPerSheet} min={0} max={120} step={1} suffix="min" onChange={(value) => setCosts((current) => ({ ...current, laborMinutesPerSheet: value }))} />
+          <NumberInput label="Hourly labor rate" value={costs.laborRatePerHour} min={0} max={200} step={1} suffix="$" onChange={(value) => setCosts((current) => ({ ...current, laborRatePerHour: value }))} />
+          <NumberInput label="Packaging / order" value={costs.packagingCost} min={0} max={50} step={0.05} suffix="$" onChange={(value) => setCosts((current) => ({ ...current, packagingCost: value }))} />
+          <NumberInput label="Postage / order" value={costs.shippingCost ?? 0} min={0} max={100} step={0.1} suffix="$" onChange={(value) => setCosts((current) => ({ ...current, shippingCost: value }))} />
+          <NumberInput label="Shipping charged" value={costs.shippingCharged ?? 0} min={0} max={100} step={0.1} suffix="$" onChange={(value) => setCosts((current) => ({ ...current, shippingCharged: value }))} />
+          <NumberInput label="Fixed fees / order" value={costs.fixedFee ?? 0} min={0} max={50} step={0.05} suffix="$" onChange={(value) => setCosts((current) => ({ ...current, fixedFee: value }))} />
         </div>
+        <p className="preset-note">One plan represents one customer order. Packaging, postage and fixed fees apply once. The percentage fee includes charged shipping; enter your own combined fee estimate. Taxes and advertising are excluded.</p>
+        {pack.totalPlaced !== pack.totalRequested ? <p className="layout-warning" role="status">Some stickers do not fit. A complete order needs all items placed; check the layout before relying on profit.</p> : null}
 
         <dl className="profit-list">
           <div>
             <dt>Break-even price</dt>
-            <dd>${profit.breakEvenPrice.toFixed(2)} / sheet</dd>
+            <dd>${profit.breakEvenPrice.toFixed(2)} / {costs.saleBasis === "order" ? "order" : costs.saleBasis === "sticker" ? "sticker" : "sheet"}</dd>
           </div>
           <div>
             <dt>Profit per sticker</dt>
@@ -306,6 +332,17 @@ export function StickerPlanner() {
             <dd>{Math.round(profit.marginPercent * 100)}%</dd>
           </div>
         </dl>
+        <details className="cost-breakdown">
+          <summary>See cost breakdown</summary>
+          <dl className="profit-list">
+            <div><dt>Revenue including shipping</dt><dd>${profit.revenue.toFixed(2)}</dd></div>
+            <div><dt>Paper and ink</dt><dd>${profit.materialsCost.toFixed(2)}</dd></div>
+            <div><dt>Labor</dt><dd>${profit.laborCost.toFixed(2)}</dd></div>
+            <div><dt>Packaging and postage</dt><dd>${(profit.packagingCost + profit.shippingCost).toFixed(2)}</dd></div>
+            <div><dt>Percentage and fixed fees</dt><dd>${profit.platformFee.toFixed(2)}</dd></div>
+          </dl>
+        </details>
+        <ProductOffer placement={pricingFirst ? "pricing_result" : "planner_result"} />
 
         <div className="suggestion-box">
           <div className="suggestion-title">
@@ -323,51 +360,6 @@ export function StickerPlanner() {
   );
 }
 
-function SheetPreview({
-  pack,
-  preset,
-  sheet,
-}: {
-  pack: PackResult;
-  preset: (typeof SHEET_PRESETS)[number];
-  sheet?: PackResult["sheets"][number];
-}) {
-  const pageWidth = preset.pageWidth;
-  const pageHeight = preset.pageHeight;
-
-  return (
-    <div className="sheet-preview" data-testid="sheet-preview">
-      <svg viewBox={`0 0 ${pageWidth} ${pageHeight}`} role="img" aria-label="Sticker layout preview">
-        <rect className="sheet-paper" x="0" y="0" width={pageWidth} height={pageHeight} rx="0.08" />
-        <rect
-          className="cut-area"
-          x={pack.cutArea.x}
-          y={pack.cutArea.y}
-          width={pack.cutArea.width}
-          height={pack.cutArea.height}
-          rx="0.08"
-        />
-        {sheet?.stickers.map((sticker, index) => (
-          <g key={`${sticker.itemId}-${index}`}>
-            <rect
-              className="sticker-shape"
-              x={sticker.x}
-              y={sticker.y}
-              width={sticker.width}
-              height={sticker.height}
-              rx="0.08"
-              style={{ fill: sticker.color }}
-            />
-            <text x={sticker.x + 0.08} y={sticker.y + 0.22}>
-              {sticker.itemName}
-            </text>
-          </g>
-        ))}
-      </svg>
-    </div>
-  );
-}
-
 function NumberInput({
   label,
   value,
@@ -380,7 +372,7 @@ function NumberInput({
   label: string;
   value: number;
   min: number;
-  max: number;
+  max?: number;
   step: number;
   suffix?: string;
   onChange: (value: number) => void;
@@ -392,11 +384,14 @@ function NumberInput({
         {suffix === "$" ? <b>$</b> : null}
         <input
           type="number"
-          value={Number.isInteger(value) ? value : value.toFixed(2)}
+          value={value}
           min={min}
           max={max}
           step={step}
-          onChange={(event) => onChange(Number(event.target.value))}
+          onChange={(event) => {
+            const next = Number(event.target.value);
+            onChange(Number.isFinite(next) ? Math.min(max ?? Infinity, Math.max(min, next)) : min);
+          }}
         />
         {suffix && suffix !== "$" ? <b>{suffix}</b> : null}
       </div>
