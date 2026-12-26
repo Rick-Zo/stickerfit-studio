@@ -3,7 +3,7 @@
 ## Metadata
 
 - Product: StickerFit Studio
-- Domain: Sticker sheet layout planning and sheet-level pricing
+- Domain: Sticker layout planning and order, sheet or sticker pricing
 - Production domain: `https://sticker-fit.com`
 - Primary user: Small-batch sticker seller
 - Document style: Behavior-Driven Development, Gherkin-compatible
@@ -23,7 +23,7 @@ StickerFit Studio helps sticker sellers plan mixed-size Cricut and Silhouette st
 ## Domain Glossary
 
 - `Sheet preset`: A named paper and cutter profile, such as Cricut Letter or Silhouette Letter.
-- `Working area`: The printable or cuttable area inside a sheet preset.
+- `Working area`: A rectangular planning assumption, not the machine-certified sensor boundary.
 - `Sticker item`: A sticker definition with name, width, height, quantity, and color.
 - `Bleed`: Extra margin around a sticker for print and cut tolerance.
 - `Gap`: Required spacing between placed stickers.
@@ -32,7 +32,7 @@ StickerFit Studio helps sticker sellers plan mixed-size Cricut and Silhouette st
 - `Unplaced item`: A sticker instance that cannot fit within the current constraints.
 - `Coverage`: The percentage of working area occupied by placed stickers.
 - `Waste`: Remaining unused working area after placement.
-- `Sheet profit`: Estimated revenue minus material, ink, labor, packaging, and platform fees.
+- `Order profit`: Revenue from the selected sale unit minus materials, ink, labor, per-order packaging, postage and fees.
 
 ## Global Invariants
 
@@ -179,10 +179,10 @@ Feature: Packing, rotation, and metrics
       And these metrics should change immediately after relevant input changes
 ```
 
-## Feature 5: Sheet-Level Profit Estimation
+## Feature 5: Order and Sale-Unit Profit Estimation
 
 ```gherkin
-Feature: Sheet-level profit estimation
+Feature: Order and sale-unit profit estimation
 
   Rule: Pricing output is a planning estimate, not a financial guarantee
 
@@ -197,6 +197,8 @@ Feature: Sheet-level profit estimation
       Given the seller has entered cost assumptions
       When sheet count changes because of layout inputs
       Then the profit estimate should update from the current sheet count
+      And order-priced revenue should remain fixed when production sheet count changes
+      And packaging, postage and fixed fees should apply once per customer order
       And the seller should be able to judge whether the product idea remains viable
 ```
 
@@ -320,3 +322,11 @@ Feature: Future optimization backlog
       Then events should track workflow actions such as preset selection and exports
       And events should not collect private customer data or sticker artwork
 ```
+
+## Growth behavior added October 29, 2026
+
+- Count-page links preserve paper, dimensions, quantity, bleed, gap, margin and rotation in the full planner.
+- A calculator activation requires an edited input and a complete, nonempty layout; the default example is not activation.
+- Usage events require consent and honor DNT/GPC. Artwork and calculator values are excluded.
+- Checkout clicks are separate from Creem transactions; clients cannot submit purchase events.
+- Pricing tools and the illustrative worked example have their own canonical URLs and sitemap entries.
