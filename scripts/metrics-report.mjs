@@ -24,17 +24,24 @@ do {
   cursor = data.result_info?.cursor ?? "";
 } while (cursor);
 
-const names = ["page_view", "calculator_used", "export_svg", "export_csv", "offer_view", "product_view", "checkout_click"];
+const names = ["page_view", "calculator_used", "export_svg", "export_csv", "offer_view", "offer_impression", "offer_click", "product_view", "checkout_click"];
 function summary(events) {
   return Object.fromEntries(names.map((name) => [name, new Set(events.filter((event) => event.name === name).map((event) => event.session)).size]));
 }
 const sources = [...new Set(records.map((event) => event.source))].sort();
-const pages = [...new Set(records.map((event) => event.landing))].sort();
+const pages = [...new Set(records.map((event) => event.page))].sort();
+const landings = [...new Set(records.map((event) => event.landing))].sort();
 const report = { window_start_utc: start.toISOString(), window_end_utc: end.toISOString(),
   consented_sessions_by_event: summary(records),
   by_source: Object.fromEntries(sources.map((source) => [source, summary(records.filter((event) => event.source === source))])),
-  by_landing_page: Object.fromEntries(pages.map((page) => [page, summary(records.filter((event) => event.landing === page))])),
-  limitations: ["Consent-only sample; not all visits. Preview and explicitly marked verification events are excluded.", "A session is one browser tab, not a unique person. Landing means the first consented page.", "Checkout clicks are not payments; paid transactions below are not attributed to individual browsing sessions."] };
+  by_page: Object.fromEntries(pages.map((page) => [page, summary(records.filter((event) => event.page === page))])),
+  by_landing_page: Object.fromEntries(landings.map((page) => [page, summary(records.filter((event) => event.landing === page))])),
+  limitations: [
+    "Only consented production events are counted. Preview and verification events are excluded.",
+    "A session is one browser tab. by_page uses the event page. by_landing_page uses the first consented page.",
+    "Legacy offer_view mixes exposure and clicks. Keep it separate from offer_impression (30% visible) and offer_click (preview link).",
+    "Checkout clicks are separate from payments. Paid transactions are not attributed to individual browsing sessions.",
+  ] };
 
 if (creemKey) {
   const totals = { matching_transactions: 0, distinct_paid_orders: 0, refunded_transactions: 0, disputed_transactions: 0, currencies: {} };

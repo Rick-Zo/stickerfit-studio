@@ -1,6 +1,7 @@
 type MetricsKV = { put(key: string, value: string, options: { expirationTtl: number; metadata: Record<string, string> }): Promise<void> };
 type Context = { request: Request; env: { METRICS?: MetricsKV } };
-const names = new Set(["page_view", "calculator_used", "export_svg", "export_csv", "offer_view", "product_view", "checkout_click"]);
+// Cached clients can still send the original mixed offer_view event.
+const names = new Set(["page_view", "calculator_used", "export_svg", "export_csv", "offer_view", "offer_impression", "offer_click", "product_view", "checkout_click"]);
 const sources = new Set(["google", "bing", "pinterest", "youtube", "reddit", "facebook", "newsletter", "direct", "other"]);
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const pagePath = /^\/(?:$|(?:calculators|guides|products)\/[a-z0-9-]*\/?$|(?:pricing|sticker-pricing-calculator|etsy-sticker-profit-calculator|about|privacy|terms|contact|refund-policy|thank-you)\/$)/;

@@ -95,6 +95,14 @@ npm run metrics:report -- 28
 
 This read-only report returns consented tab sessions by event, broad source and first consented page, plus real transactions for the existing Creem product when `CREEM_API_KEY` is configured locally. It prints aggregates without customer details. Checkout clicks are not purchases and are not joined to payment records. Preview and explicitly marked verification events are excluded. Do Not Track and Global Privacy Control disable event collection. Raw query strings, calculator values and artwork are excluded.
 
+For the pricing calculator, read `by_page["/sticker-pricing-calculator/"]` to include visits that began on other pages. `by_landing_page` groups events by the first page with analytics consent. Each event count represents distinct tab sessions in that group.
+
+- `offer_impression` records at least 30% of the workbook card intersecting the viewport in a visible tab.
+- `offer_click` records activation of “Preview the workbook”. `product_view` records a visit to the product page, including direct visits.
+- Older clients sent `offer_view` for both exposure and activation. Keep that count separate. A missing sample or a window before rollout cannot establish a click rate.
+
+The browser deduplicates each event by tab, page and placement. The report counts each event independently, so the totals alone cannot establish the sequence of actions or attribute a payment.
+
 ## Growth release
 
 The [30-sticker example](https://sticker-fit.com/guides/sticker-batch-pricing-example/) documents the sample costs and fees. Deployments include a public `release.json` with a source fingerprint and no environment values. The fingerprint includes the local Wrangler configuration, so a public checkout alone cannot reproduce it. Keep paid deliverables and internal release records outside the repository's public assets and commits.

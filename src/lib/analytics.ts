@@ -1,4 +1,4 @@
-export type MetricName = "page_view" | "calculator_used" | "export_svg" | "export_csv" | "offer_view" | "product_view" | "checkout_click";
+export type MetricName = "page_view" | "calculator_used" | "export_svg" | "export_csv" | "offer_impression" | "offer_click" | "product_view" | "checkout_click";
 const pending = new Set<string>();
 export const consentKey = "stickerfit-analytics-consent";
 

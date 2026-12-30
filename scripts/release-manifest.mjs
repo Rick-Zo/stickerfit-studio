@@ -12,7 +12,7 @@ async function add(target) {
   else { hash.update(target); hash.update(await fs.readFile(target)); }
 }
 for (const target of ["src", "functions", "public", "next.config.ts", "wrangler.jsonc", "package.json"]) await add(target);
-const manifest = { version: "2026-12-26-pricing-1", built_at: new Date().toISOString(), source_sha256: hash.digest("hex"),
+const manifest = { version: "2026-12-30-offer-metrics-1", built_at: new Date().toISOString(), source_sha256: hash.digest("hex"),
   site: "https://sticker-fit.com" };
 await fs.writeFile("out/release.json", `${JSON.stringify(manifest, null, 2)}\n`);
 console.log(JSON.stringify({ version: manifest.version, source_sha256: manifest.source_sha256 }));

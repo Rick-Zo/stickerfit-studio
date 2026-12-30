@@ -79,6 +79,72 @@ for (const [device, viewport] of [
   test.describe(device, () => {
     test.use({ viewport, isMobile: device === "phone", hasTouch: device === "phone" });
 
+    test("counts a visible workbook offer and its preview click separately, once per tab", async ({ page }) => {
+      const events: { name: string; page: string; placement: string }[] = [];
+      await page.route("**/api/events", (route) => {
+        events.push(route.request().postDataJSON());
+        return route.fulfill({ status: 204 });
+      });
+      const pricing = "/sticker-pricing-calculator/";
+      const card = page.locator(".insights-panel .product-offer");
+      const offers = () => events.filter((event) => event.name.startsWith("offer_")).map((event) => event.name);
+      const showFraction = (fraction: number) => card.evaluate((element, target) => {
+        const rect = element.getBoundingClientRect();
+        window.scrollBy({ top: rect.top - innerHeight + rect.height * target, behavior: "instant" });
+      }, fraction);
+      await page.goto(pricing);
+      await page.getByRole("button", { name: "Allow usage analytics" }).click();
+      await expect.poll(() => events.some((event) => event.name === "page_view")).toBe(true);
+      for (const fraction of [0.04, 0.29]) {
+        await showFraction(fraction);
+        await expect(card).toBeInViewport({ ratio: fraction - 0.01 });
+        await expect(card).not.toBeInViewport({ ratio: 0.3 });
+        expect(offers()).toEqual([]);
+      }
+      await showFraction(0.31);
+      await expect(card).toBeInViewport({ ratio: 0.3 });
+      await expect.poll(offers).toEqual(["offer_impression"]);
+
+      // Recalculate, re-enter the viewport and revisit the page in the same tab.
+      await page.getByLabel("Order / bundle price").fill("20");
+      await expect.poll(() => events.some((event) => event.name === "calculator_used")).toBe(true);
+      for (let visit = 0; visit < 2; visit++) {
+        if (visit) {
+          await page.goto(pricing);
+          await expect(page.getByRole("button", { name: "Turn off usage analytics" })).toBeVisible();
+        }
+        await card.getByRole("link", { name: /Preview the workbook/ }).click();
+        await expect(page).toHaveURL(/\/products\/sticker-shop-starter-pack\/$/);
+        await expect(page.getByRole("heading", { level: 1, name: "Sticker Shop Starter Pack" })).toBeVisible();
+        await expect.poll(() => events.some((event) => event.name === "product_view")).toBe(true);
+        expect(offers()).toEqual(["offer_impression", "offer_click"]);
+      }
+      for (const event of events.filter((event) => event.name.startsWith("offer_"))) {
+        expect(event).toMatchObject({ page: pricing, placement: "pricing_result" });
+        expect(Object.keys(event).sort()).toEqual(["consent", "landing", "name", "page", "placement", "session", "source"]);
+      }
+    });
+
+    for (const privacy of ["declined", "doNotTrack", "globalPrivacyControl"] as const) {
+      test(`workbook navigation works without events when privacy is ${privacy}`, async ({ page }) => {
+        let requests = 0;
+        await page.route("**/api/events", (route) => { requests++; return route.fulfill({ status: 204 }); });
+        if (privacy !== "declined") {
+          await page.addInitScript((signal) => {
+            localStorage.setItem("stickerfit-analytics-consent", "allowed");
+            Object.defineProperty(navigator, signal, { value: signal === "doNotTrack" ? "1" : true });
+          }, privacy);
+        }
+        await page.goto("/sticker-pricing-calculator/");
+        if (privacy === "declined") await page.getByRole("button", { name: "Essential only" }).click();
+        await expect(page.getByRole("button", { name: "Allow usage analytics" })).toHaveCount(0);
+        await page.getByRole("link", { name: /Preview the workbook/ }).click();
+        await expect(page).toHaveURL(/\/products\/sticker-shop-starter-pack\/$/);
+        await expect(page.getByRole("heading", { level: 1, name: "Sticker Shop Starter Pack" })).toBeVisible();
+        expect(requests).toBe(0);
+      });
+    }
+
     test("keeps prices above $99 including cents and recalculates profit", async ({ page }) => {
       await page.goto("/sticker-pricing-calculator/");
       await page.getByRole("button", { name: "Essential only" }).click();

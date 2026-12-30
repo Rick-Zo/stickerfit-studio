@@ -19,6 +19,29 @@ it("stores only allowlisted event metadata with a thirty-day expiry", async () =
   expect(options.metadata).not.toHaveProperty("costs");
 });
 
+it("accepts separate workbook events and keeps legacy clients compatible", async () => {
+  const put = vi.fn().mockResolvedValue(undefined);
+  for (const name of ["offer_impression", "offer_click", "offer_view"]) {
+    const event = { ...payload, name, page: "/sticker-pricing-calculator/", placement: "pricing_result" };
+    const response = await onRequest({ request: request(event), env: { METRICS: { put } } });
+    expect(response.status).toBe(204);
+    expect(put.mock.lastCall?.[2].metadata).toMatchObject({ name, page: event.page, placement: event.placement });
+  }
+  expect(put).toHaveBeenCalledTimes(3);
+});
+
+it("keeps marked workbook events out of production even on the live hostname", async () => {
+  const put = vi.fn().mockResolvedValue(undefined);
+  for (const name of ["offer_impression", "offer_click"]) {
+    const event = { ...payload, name, page: "/sticker-pricing-calculator/", placement: "pricing_result" };
+    const marked = request(event, "https://sticker-fit.com", { "X-Stickerfit-Test": "1" });
+    const response = await onRequest({ request: marked, env: { METRICS: { put } } });
+    expect(response.status).toBe(204);
+    expect(put.mock.lastCall?.[2].metadata).toMatchObject({ name, environment: "verification" });
+  }
+  expect(put).toHaveBeenCalledTimes(2);
+});
+
 it("rejects cross-origin, missing-consent and query-bearing submissions", async () => {
   const put = vi.fn();
   const env = { METRICS: { put } };
@@ -31,7 +54,10 @@ it("rejects cross-origin, missing-consent and query-bearing submissions", async 
 
 it("honors privacy signals and fails safely when metrics storage is unavailable", async () => {
   const put = vi.fn();
-  expect((await onRequest({ request: request(payload, "https://sticker-fit.com", { DNT: "1" }), env: { METRICS: { put } } })).status).toBe(204);
+  for (const signal of ["DNT", "Sec-GPC"]) {
+    const blocked = request({ ...payload, name: "offer_click" }, "https://sticker-fit.com", { [signal]: "1" });
+    expect((await onRequest({ request: blocked, env: { METRICS: { put } } })).status).toBe(204);
+  }
   expect(put).not.toHaveBeenCalled();
   expect((await onRequest({ request: request(), env: {} })).status).toBe(503);
   expect((await onRequest({ request: request(), env: { METRICS: { put: vi.fn().mockRejectedValue(new Error("quota")) } } })).status).toBe(503);
